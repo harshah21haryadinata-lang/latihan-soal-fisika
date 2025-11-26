@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Ujian Kelas 7</title>
+<style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+    h1 { text-align: center; }
+    .box { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+    .soal { margin-bottom: 15px; }
+    button { padding: 10px 20px; font-size: 16px; border: none; background: #2196F3; color: white; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0b7dda; }
+    #hasil { font-weight: bold; font-size: 18px; color: green; }
+</style>
+</head>
+
+<body>
+
+<h1>Latihan Soal UAS (ga dari guru)</h1>
+<div class="box">
+    <h2>Pilih Jawaban</h2>
+
+    <div id="quiz"></div>
+
+    <button onclick="cekJawaban()">Cek Hasil</button>
+    <p id="hasil"></p>
+</div>
+
+<script>
+const soal = [
+    { q:"1. Yang merupakan unsur adalah …", a:["H₂O","CO₂","O₂","NaCl"], c:2 },
+    { q:"2. Campuran homogen adalah …", a:["Air + pasir","Air + garam","Air + minyak","Air + tanah"], c:1 },
+    { q:"3. Perubahan wujud menyerap kalor …", a:["Mengembun","Membeku","Mencair","Mengkristal"], c:2 },
+    { q:"4. Perubahan kimia adalah …", a:["Es mencair","Kertas dirobek","Lilin meleleh","Besi berkarat"], c:3 },
+    { q:"5. Massa 200 g, volume 50 cm³ → massa jenis …", a:["2","4","0.4","0.2"], c:1 },
+    { q:"6. Pemisahan tinta spidol …", a:["Filtrasi","Destilasi","Kromatografi","Dekantasi"], c:2 },
+    { q:"7. Gas → cair disebut …", a:["Mengembun","Menyublim","Mencair","Membeku"], c:0 },
+    { q:"8. Air garam adalah …", a:["Unsur","Senyawa","Homogen","Heterogen"], c:2 },
+    { q:"9. Destilasi memisahkan berdasarkan …", a:["Ukuran","Titik didih","Warna","Bentuk"], c:1 },
+    { q:"10. Perubahan fisika adalah …", a:["Kayu terbakar","Telur busuk","Garam larut","Kue basi"], c:2 },
+    { q:"11. Jarak 200 m, waktu 25 s → kelajuan …", a:["5","6","8","10"], c:0 },
+    { q:"12. v 10→20, waktu 5 s → percepatan …", a:["1","2","3","4"], c:1 },
+    { q:"13. Hukum Newton 1 …", a:["Aksi-reaksi","Inersia","Percepatan","Resultan"], c:1 },
+    { q:"14. m=4 kg, a=3 → gaya …", a:["7","12","16","20"], c:1 },
+    { q:"15. Gaya menyebabkan …", a:["Menjadi unsur","Menguap","Berubah bentuk","Membeku"], c:2 },
+    { q:"16. Usaha terjadi jika …", a:["Tidak pindah","Pindah","Tidak ada gaya","Diam"], c:1 },
+    { q:"17. F=10 N, s=3 m → usaha …", a:["10","20","30","40"], c:2 },
+    { q:"18. Daya adalah …", a:["Usaha/waktu","Massa/volume","Gaya/luas","Δv/waktu"], c:0 },
+    { q:"19. m=2 kg, v=5 → momentum …", a:["2","5","7","10"], c:3 },
+    { q:"20. Impuls 20 Ns, waktu 2 s → gaya …", a:["5","10","20","40"], c:1 }
+];
+
+let quizDiv = document.getElementById("quiz");
+
+soal.forEach((s, i) => {
+    let html = `<div class='soal'><b>${s.q}</b><br>`;
+    s.a.forEach((j, idx) => {
+        html += `<label><input type='radio' name='s${i}' value='${idx}'> ${j}</label><br>`;
+    });
+    html += "</div>";
+    quizDiv.innerHTML += html;
+});
+
+function cekJawaban(){
+    let benar = 0;
+    soal.forEach((s, i) => {
+        let jawaban = document.querySelector(`input[name="s${i}"]:checked`);
+        if(jawaban && jawaban.value == s.c) benar++;
+    });
+    document.getElementById("hasil").innerText = 
+        `Kamu benar ${benar} dari ${soal.length} soal`;
+}
+</script>
+
+</body>
+</html>
